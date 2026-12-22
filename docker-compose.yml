@@ -1,0 +1,56 @@
+services:
+  blog-api:
+    image: blog-api-image
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blog-api
+    ports:
+      - "8000:8000"
+    networks:
+      - default
+    environment:
+      - APP=${APP}
+      - HOST=${HOST}
+      - PORT=${PORT}
+      - SWAGGER_TITLE=${SWAGGER_TITLE}
+      - APP_VERSION=${APP_VERSION}
+      - ROOT_PATH=${ROOT_PATH}
+      - IS_DEBUG=${IS_DEBUG}
+      - STATIC_PATH=${STATIC_PATH}
+      - AUTH_URL=${SERVER_AUTH_URL}
+      - USERS_SQL_SCHEMA=${USERS_SQL_SCHEMA}
+      - POSTS_SQL_SCHEMA=${POSTS_SQL_SCHEMA}
+      - SQL_DSN=${SERVER_SQL_DSN}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - SMTP_TIMEOUT=${SMTP_TIMEOUT}
+      - SMTP_USE_TLS=${SMTP_USE_TLS}
+      - SMTP_START_TLS=${SMTP_START_TLS}
+      - SMTP_ALLOWED_SENDER_DOMAINS=${SMTP_ALLOWED_SENDER_DOMAINS}
+      - IS_NEED_SEND_EMAIL=${IS_NEED_SEND_EMAIL}
+
+  database:
+    image: postgres:17
+    container_name: database
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - 5432:5432
+    networks:
+      - default
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+networks:
+  default:
+    driver: bridge
+
+volumes:
+  postgres_data:
