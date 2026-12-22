@@ -1,17 +1,17 @@
-from passlib.context import CryptContext
-from sqlalchemy.ext.asyncio import async_sessionmaker
-from sqlalchemy.ext.asyncio import create_async_engine
+from typing import List
 
-from settings import app_settings
+from src.schemas.data_transfer_objects import PostFullDto
 
-from .common_factories import get_sqlalchemy_async_session_generator
-
-db_engine = create_async_engine(app_settings.SQL_DSN, echo=True)
-async_session_factory = async_sessionmaker(bind=db_engine, expire_on_commit=False)
-sqlalchemy_async_session_generator = get_sqlalchemy_async_session_generator(async_session_factory)
-password_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
+posts = [
+    PostFullDto(id=1, author_name='Bob', content='52'),
+    PostFullDto(id=2, author_name='Billy', content='67'),
+    PostFullDto(id=3, author_name='John', content='Lorem ipsum'),
+]
 
 
-def get_password_context() -> CryptContext:
-    """Контекст хеширования паролей."""
-    return password_context
+async def get_posts() -> List[PostFullDto]:
+    """Получение списка полных DTO постов.
+
+    :return: Список полных DTO постов.
+    """
+    return posts
